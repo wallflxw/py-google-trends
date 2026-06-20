@@ -1,6 +1,7 @@
 import requests as req
 import pandas as pd
 import json
+import os
 from random import randint
 from time import sleep
 from io import StringIO
@@ -101,7 +102,16 @@ def fetch_one_year(session: req.Session, q_year: int) -> pd.DataFrame | None:
     df = pd.read_csv(StringIO(csv_mod)) #process a csv string as a file for pandas
     return df
 
+def make_output_folder():
+    path = "output"
+    if not os.path.exists(path):
+        print(f"Created folder: '{path}'")
+        os.makedirs(path)
+    else:
+        print(f"Folder '{path}' already exist. Cool!")
+
 if __name__ == "__main__":
+    make_output_folder()
     session = req.Session()
     session.headers.update({
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
